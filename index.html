@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0c10">
+<title>Redirecting — Null Tr4sher</title>
+
+<style>
+:root {
+  --bg: #0b0c10;
+  --surface: #111319;
+  --border: rgba(255,255,255,.085);
+  --text: #f1f1f5;
+  --muted: #858895;
+  --purple: #9864ff;
+  --purple-bright: #b795ff;
+  --green: #65d6a5;
+  --red: #ff6e83;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(120,75,220,.10), transparent 38%),
+    radial-gradient(ellipse at 15% 100%, rgba(120,75,220,.06), transparent 42%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  overflow-x: hidden;
+}
+
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .5;
+  animation: orb-float 18s ease-in-out infinite;
+}
+
+.bg-orb.orb-1 {
+  width: 380px;
+  height: 380px;
+  top: -140px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(152,100,255,.55), transparent 68%);
+}
+
+.bg-orb.orb-2 {
+  width: 320px;
+  height: 320px;
+  bottom: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(101,214,165,.25), transparent 68%);
+  animation-delay: -6s;
+}
+
+@keyframes orb-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-30px, 20px) scale(1.06); }
+  66% { transform: translate(20px, -25px) scale(.96); }
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+  opacity: .5;
+}
+
+.loader-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 32px 30px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(29,32,43,.72), rgba(17,19,25,.92));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.02) inset,
+    0 30px 80px rgba(0,0,0,.55),
+    0 2px 8px rgba(0,0,0,.35);
+  text-align: center;
+  animation: card-in .7s cubic-bezier(.22,1,.36,1);
+  overflow: hidden;
+}
+
+.loader-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(152,100,255,.7), transparent);
+}
+
+@keyframes card-in {
+  0% { opacity: 0; transform: translateY(24px) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.loader-ring-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+}
+
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(152,100,255,.12);
+  border-top-color: var(--purple);
+  border-right-color: var(--purple-bright);
+  animation: ring-spin .9s linear infinite;
+  box-shadow: 0 0 30px rgba(152,100,255,.25);
+}
+
+.loader-ring-inner {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(152,100,255,.08);
+  border-bottom-color: rgba(152,100,255,.5);
+  animation: ring-spin 1.4s linear infinite reverse;
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-center-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(152,100,255,.24), rgba(122,77,218,.12));
+  border: 1px solid rgba(152,100,255,.32);
+  color: #dcc8ff;
+  box-shadow: 0 0 20px rgba(152,100,255,.3);
+  z-index: 2;
+}
+
+.loader-center-icon svg {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 0 6px rgba(152,100,255,.5));
+}
+
+.loader-card h1 {
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -.5px;
+  background: linear-gradient(135deg, #ffffff 20%, #c5a8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.loader-sub {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12.5px;
+  letter-spacing: .2px;
+  line-height: 1.6;
+}
+
+.status-box {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(255,255,255,.018);
+  text-align: left;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.status-row:last-child { border-bottom: 0; }
+
+.status-row .sk {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.status-row .sv {
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+  max-width: 65%;
+}
+
+.status-row .sv.online { color: var(--green); }
+.status-row .sv.offline { color: var(--red); }
+.status-row .sv.pending { color: var(--purple-bright); }
+
+.progress-bar {
+  margin-top: 18px;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,.06);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #9864ff, #c5a8ff);
+  transition: width .35s ease;
+  box-shadow: 0 0 12px rgba(152,100,255,.5);
+}
+
+.log-box {
+  margin-top: 16px;
+  max-height: 140px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgba(0,0,0,.25);
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1.7;
+  text-align: left;
+  color: #999ba8;
+}
+
+.log-box::-webkit-scrollbar { width: 5px; }
+.log-box::-webkit-scrollbar-thumb {
+  background: rgba(152,100,255,.3);
+  border-radius: 4px;
+}
+
+.log-line { padding: 1px 0; }
+.log-line.ok { color: var(--green); }
+.log-line.fail { color: var(--red); }
+.log-line.info { color: var(--purple-bright); }
+
+.error-state {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,110,131,.22);
+  border-radius: 12px;
+  background: rgba(255,110,131,.07);
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+  text-align: left;
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.error-state.show { display: flex; }
+
+.error-state .err-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.error-state .err-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.retry-btn {
+  margin-top: 16px;
+  width: 100%;
+  min-height: 46px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(152,100,255,.4);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #9864ff, #7a4dda);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s ease;
+  box-shadow: 0 8px 24px rgba(152,100,255,.25);
+}
+
+.retry-btn.show { display: inline-flex; }
+
+.retry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(152,100,255,.35);
+}
+
+.retry-btn svg { width: 16px; height: 16px; }
+
+.loader-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: #686b77;
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.loader-footer a {
+  color: var(--purple-bright);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.loader-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  body { padding: 18px 14px; }
+  .loader-card { padding: 32px 22px 24px; border-radius: 20px; }
+  .loader-ring-wrap { width: 70px; height: 70px; }
+  .loader-center-icon { width: 38px; height: 38px; }
+  .loader-center-icon svg { width: 18px; height: 18px; }
+  .loader-card h1 { font-size: 18px; }
+  .status-box { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-decor" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+</div>
+
+<div class="loader-card">
+  <div class="loader-ring-wrap">
+    <div class="loader-ring"></div>
+    <div class="loader-ring-inner"></div>
+    <div class="loader-center-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"
+          fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <h1>Menghubungkan...</h1>
+  <p class="loader-sub" id="loaderSub">Mengambil konfigurasi server.</p>
+
+  <div class="status-box">
+    <div class="status-row">
+      <span class="sk">Status</span>
+      <span class="sv pending" id="statusText">Memuat JSON...</span>
+    </div>
+    <div class="status-row">
+      <span class="sk">Server</span>
+      <span class="sv" id="serverUrl">—</span>
+    </div>
+    <div class="status-row">
+      <span class="sk">Koneksi</span>
+      <span class="sv" id="connState">—</span>
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="log-box" id="logBox">
+    <div class="log-line info">[init] Memuat konfigurasi...</div>
+  </div>
+
+  <div class="error-state" id="errorState">
+    <span class="err-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </span>
+    <span id="errorText">Server tidak dapat dihubungi.</span>
+  </div>
+
+  <button class="retry-btn" id="retryBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 7v5h-5"/>
+      <path d="M4 17v-5h5"/>
+      <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12"/>
+      <path d="M4 12l2.6 5a7 7 0 0 0 11.8-2"/>
+    </svg>
+    Coba Lagi
+  </button>
+
+  <div class="loader-footer">
+    CATTO PROJECT · AUTO REDIRECT — 
+    <a href="https://t.me/nvlinius" target="_blank" rel="noopener">@TceSupportID</a>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   KONFIGURASI
+========================================================= */
+
+// URL raw GitHub berisi links.json
+const JSON_URL = "https://raw.githubusercontent.com/LiniusNv-Bail/Scripts/main/apantat.json";
+
+// Timeout health check (ms)
+const TIMEOUT_MS = 6000;
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+const statusText = document.getElementById("statusText");
+const serverUrl = document.getElementById("serverUrl");
+const connState = document.getElementById("connState");
+const progressFill = document.getElementById("progressFill");
+const logBox = document.getElementById("logBox");
+const errorState = document.getElementById("errorState");
+const errorText = document.getElementById("errorText");
+const retryBtn = document.getElementById("retryBtn");
+const loaderSub = document.getElementById("loaderSub");
+
+/* =========================================================
+   STATE
+========================================================= */
+let isRunning = false;
+
+/* =========================================================
+   LOGGER
+========================================================= */
+function log(message, type = "info") {
+  const line = document.createElement("div");
+  line.className = "log-line " + type;
+  const time = new Date().toLocaleTimeString("id-ID", {
+    hour: "2-digit", minute: "2-digit", second: "2-digit"
+  });
+  line.textContent = `[${time}] ${message}`;
+  logBox.appendChild(line);
+  logBox.scrollTop = logBox.scrollHeight;
+
+  while (logBox.children.length > 50) {
+    logBox.removeChild(logBox.firstChild);
+  }
+}
+
+/* =========================================================
+   UI STATE
+========================================================= */
+function setStatus(text, type = "pending") {
+  statusText.textContent = text;
+  statusText.className = "sv " + type;
+}
+
+function setConn(text, type = "") {
+  connState.textContent = text;
+  connState.className = "sv " + type;
+}
+
+function setProgress(pct) {
+  progressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+}
+
+function showError(message) {
+  errorText.textContent = message;
+  errorState.classList.add("show");
+  retryBtn.classList.add("show");
+  setStatus("Gagal", "offline");
+  setConn("Offline", "offline");
+  loaderSub.textContent = "Server tidak dapat dihubungi.";
+}
+
+/* =========================================================
+   NORMALIZE URL
+========================================================= */
+function normalizeUrl(raw) {
+  let url = String(raw || "").trim();
+  if (!url) return "";
+
+  url = url.split("#")[0].trim();
+
+  // Kalau belum ada protocol, default ke HTTP (sesuai permintaan)
+  if (!/^https?:\/\//i.test(url)) {
+    url = "http://" + url;
+  }
+
+  url = url.replace(/\/+$/, "");
+  return url;
+}
+
+/* =========================================================
+   FETCH JSON
+========================================================= */
+async function fetchServerUrl() {
+  log("Mengambil links.json dari raw GitHub...", "info");
+
+  const res = await fetch(JSON_URL + "?t=" + Date.now(), {
+    cache: "no-store",
+    mode: "cors"
+  });
+
+  if (!res.ok) {
+    throw new Error("Gagal ambil links.json (HTTP " + res.status + ")");
+  }
+
+  let data;
+  try {
+    data = await res.json();
+  } catch (_) {
+    throw new Error("links.json bukan JSON valid");
+  }
+
+  // Ambil dari field "server"
+  let raw = data && data.server;
+
+  // Fallback: kalau array
+  if (!raw && Array.isArray(data?.servers) && data.servers.length) {
+    const first = data.servers[0];
+    raw = typeof first === "string" ? first : (first && first.url);
+  }
+
+  if (!raw || typeof raw !== "string") {
+    throw new Error("Field 'server' tidak ditemukan di links.json");
+  }
+
+  const url = normalizeUrl(raw);
+  log("Server ditemukan: " + url, "ok");
+  return url;
+}
+
+/* =========================================================
+   HEALTH CHECK — HTTP (no-cors)
+========================================================= */
+function checkServer(url) {
+  return new Promise((resolve) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      controller.abort();
+      resolve({ ok: false, reason: "timeout" });
+    }, TIMEOUT_MS);
+
+    fetch(url, {
+      method: "GET",
+      mode: "no-cors",
+      cache: "no-store",
+      signal: controller.signal,
+      redirect: "follow"
+    })
+    .then(() => {
+      clearTimeout(timer);
+      // no-cors tidak bisa baca status — kalau tidak throw = server hidup
+      resolve({ ok: true });
+    })
+    .catch((err) => {
+      clearTimeout(timer);
+      resolve({ ok: false, reason: err.name || "error" });
+    });
+  });
+}
+
+/* =========================================================
+   REDIRECT
+========================================================= */
+function redirectTo(url) {
+  log("✅ Server aktif — redirect...", "ok");
+  setStatus("Redirect...", "online");
+  setConn("Online", "online");
+  loaderSub.textContent = "Mengarahkan ke server...";
+  setProgress(100);
+
+  setTimeout(() => {
+    window.location.href = url;
+  }, 1200);
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+async function run() {
+  if (isRunning) return;
+  isRunning = true;
+
+  // Reset UI
+  errorState.classList.remove("show");
+  retryBtn.classList.remove("show");
+  logBox.innerHTML = "";
+  setStatus("Memuat JSON...", "pending");
+  setConn("—");
+  setProgress(0);
+  serverUrl.textContent = "—";
+  serverUrl.className = "sv";
+  loaderSub.textContent = "Mengambil konfigurasi server.";
+
+  try {
+    setProgress(20);
+    const url = await fetchServerUrl();
+
+    serverUrl.textContent = url;
+    serverUrl.className = "sv";
+    setStatus("Mengecek server...", "pending");
+    setConn("Menghubungi...", "pending");
+    loaderSub.textContent = "Mengecek koneksi ke server.";
+    setProgress(50);
+
+    log("Mengecek koneksi...", "info");
+    const result = await checkServer(url);
+
+    if (result.ok) {
+      setProgress(90);
+      redirectTo(url);
+      return;
+    }
+
+    log("✗ Gagal: " + url + " (" + result.reason + ")", "fail");
+    showError("Server tidak dapat dihubungi (" + result.reason + "). Pastikan server aktif & port terbuka.");
+
+  } catch (err) {
+    log("❌ " + err.message, "fail");
+    showError(err.message || "Terjadi kesalahan.");
+  } finally {
+    isRunning = false;
+  }
+}
+
+/* =========================================================
+   RETRY
+========================================================= */
+retryBtn.addEventListener("click", () => run());
+
+/* =========================================================
+   START
+========================================================= */
+run();
+</script>
+
+</body>
+</html>
